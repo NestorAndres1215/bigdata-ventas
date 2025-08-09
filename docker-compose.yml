@@ -1,0 +1,103 @@
+version: "3.8"
+
+services:
+  # Zookeeper necesario para Kafka
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    container_name: zookeeper
+    ports:
+      - "2181:2181"                   # Exponer puerto 2181 para Zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+
+  # Kafka broker
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: kafka
+    ports:
+      - "9092:9092"                  # Puerto para comunicación entre contenedores (y para apps dentro de Docker)
+      - "9093:9093"                  # Puerto para comunicación desde el host (tu PC)
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      # Configuramos dos listeners:
+      # PLAINTEXT para la red Docker (nombre del servicio kafka)
+      # PLAINTEXT_HOST para localhost (tu PC)
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:9093
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1    # <--- agregar esta línea
+    depends_on:
+      - zookeeper
+
+  # MySQL base de datos
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    ports:
+      - "3307:3306"                  # Mapeo de puerto: host 3307 -> contenedor 3306
+    environment:
+      MYSQL_ROOT_PASSWORD: 12345
+      MYSQL_DATABASE: procesador_db
+    volumes:
+      - mysql_data:/var/lib/mysql    # Persistencia de datos
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      retries: 10
+
+  # Servicio procesador ventas (consumidor Kafka y MySQL)
+  procesador_ventas:
+    build:
+      context: D:/Proyectos/Proyectos de Programacion/Proyecto de Microservicios/bigdata-ventas/procesador-ventas
+      dockerfile: Dockerfile
+    container_name: procesador_ventas
+    ports:
+      - "8082:8082"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+    environment:
+      # Configuración para conectarse a MySQL dentro de Docker
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/procesador_db?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: 12345
+      # Kafka debe apuntar al servicio kafka (no localhost)
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+   # Servicio reportes ventas (microservicio nuevo)
+  reportes_ventas:
+    build:
+      context: D:/Proyectos/Proyectos de Programacion/Proyecto de Microservicios/bigdata-ventas/reportes-ventas
+      dockerfile: Dockerfile
+    container_name: reportes_ventas
+    ports:
+      - "8083:8083"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/procesador_db?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: 12345
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+  # Servicio productor ventas (productor Kafka)
+  productor_ventas:
+    build:
+      context: D:/Proyectos/Proyectos de Programacion/Proyecto de Microservicios/bigdata-ventas/productor-ventas
+      dockerfile: Dockerfile
+    container_name: productor_ventas
+    ports:
+      - "8081:8081"
+    depends_on:
+      kafka:
+        condition: service_started
+    environment:
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+
+volumes:
+  mysql_data:                        # Volumen para persistir datos de MySQL
