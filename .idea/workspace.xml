@@ -4,7 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="68ab7a2c-8f85-43fe-9cc4-ec18a2c80c11" name="Changes" comment="" />
+    <list default="true" id="68ab7a2c-8f85-43fe-9cc4-ec18a2c80c11" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/procesador-ventas/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/procesador-ventas/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/procesador-ventas/src/main/java/com/example/procesador_ventas/model/Venta.java" beforeDir="false" afterPath="$PROJECT_DIR$/procesador-ventas/src/main/java/com/example/procesador_ventas/model/Venta.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/procesador-ventas/src/main/java/com/example/procesador_ventas/service/VentaConsumerService.java" beforeDir="false" afterPath="$PROJECT_DIR$/procesador-ventas/src/main/java/com/example/procesador_ventas/service/VentaConsumerService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/productor-ventas/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/productor-ventas/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/productor-ventas/src/main/java/com/example/productor_ventas/controller/VentaWebController.java" beforeDir="false" afterPath="$PROJECT_DIR$/productor-ventas/src/main/java/com/example/productor_ventas/controller/VentaWebController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/productor-ventas/src/main/java/com/example/productor_ventas/model/Venta.java" beforeDir="false" afterPath="$PROJECT_DIR$/productor-ventas/src/main/java/com/example/productor_ventas/model/Venta.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/productor-ventas/src/main/java/com/example/productor_ventas/service/VentaProducerService.java" beforeDir="false" afterPath="$PROJECT_DIR$/productor-ventas/src/main/java/com/example/productor_ventas/service/VentaProducerService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/reportes-ventas/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/reportes-ventas/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/reportes-ventas/src/main/java/com/example/reportes_ventas/controller/ReporteController.java" beforeDir="false" afterPath="$PROJECT_DIR$/reportes-ventas/src/main/java/com/example/reportes_ventas/controller/ReporteController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/reportes-ventas/src/main/java/com/example/reportes_ventas/model/Venta.java" beforeDir="false" afterPath="$PROJECT_DIR$/reportes-ventas/src/main/java/com/example/reportes_ventas/model/Venta.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/reportes-ventas/src/main/java/com/example/reportes_ventas/service/ReporteService.java" beforeDir="false" afterPath="$PROJECT_DIR$/reportes-ventas/src/main/java/com/example/reportes_ventas/service/ReporteService.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -18,6 +30,9 @@
         <option value="HTML File" />
       </list>
     </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/procesador-ventas/src/main/java/com/example/procesador_ventas/ProcesadorVentasApplication.java" root0="FORCE_HIGHLIGHTING" />
@@ -33,21 +48,22 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.ProcesadorVentasApplication.executor&quot;: &quot;Run&quot;,
-    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager&quot;: &quot;true&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/Proyectos/Proyectos de Programacion/Proyecto de Microservicios/bigdata-ventas&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
-    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.ProcesadorVentasApplication.executor": "Run",
+    "DefaultHtmlFileTemplate": "HTML File",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
+    "git-widget-placeholder": "master",
+    "ignore.virus.scanning.warn.message": "true",
+    "last_opened_file_path": "D:/Proyectos/Proyectos de Programacion/Proyecto de Microservicios/bigdata-ventas",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "run.code.analysis.last.selected.profile": "pProject Default"
   }
-}</component>
+}]]></component>
   <component name="RunManager">
     <configuration name="ProcesadorVentasApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="com.example.procesador_ventas.ProcesadorVentasApplication" />
@@ -76,5 +92,13 @@
       <updated>1754687905780</updated>
     </task>
     <servers />
+  </component>
+  <component name="github-copilot-workspace">
+    <instructionFileLocations>
+      <option value=".github/instructions" />
+    </instructionFileLocations>
+    <promptFileLocations>
+      <option value=".github/prompts" />
+    </promptFileLocations>
   </component>
 </project>

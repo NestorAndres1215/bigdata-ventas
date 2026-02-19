@@ -1,33 +1,35 @@
 package com.example.procesador_ventas.model;
 
-import java.time.LocalDateTime;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+import lombok.*;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "ventas")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Venta {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "El producto es obligatorio")
+    @Size(max = 100, message = "El producto no puede exceder 100 caracteres")
     private String producto;
-    private double precio;
-    private String cliente;
-    private LocalDateTime fecha;
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-    public String getProducto() { return producto; }
-    public void setProducto(String producto) { this.producto = producto; }
-    public double getPrecio() { return precio; }
-    public void setPrecio(double precio) { this.precio = precio; }
-    public String getCliente() { return cliente; }
-    public void setCliente(String cliente) { this.cliente = cliente; }
-    public LocalDateTime getFecha() { return fecha; }
-    public void setFecha(LocalDateTime fecha) { this.fecha = fecha; }
+    @NotNull(message = "El precio es obligatorio")
+    @Positive(message = "El precio debe ser mayor a 0")
+    private Double precio;
+
+    @NotBlank(message = "El cliente es obligatorio")
+    @Size(max = 100, message = "El cliente no puede exceder 100 caracteres")
+    private String cliente;
+
+    @NotNull(message = "La fecha es obligatoria")
+    private LocalDateTime fecha;
 }
